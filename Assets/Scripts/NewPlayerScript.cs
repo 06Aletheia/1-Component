@@ -8,6 +8,7 @@ public class NewPlayerScript : MonoBehaviour
     public Rigidbody rb;
     [SerializeField] private float speed = 5f;
     [SerializeField] private float jump =5f;
+    [SerializeField] private float maxjump = 5f;
     public float castDistance =10f;
     public LayerMask GroundLayer;
 
@@ -32,10 +33,14 @@ public class NewPlayerScript : MonoBehaviour
         transform.Translate(movement * speed * Time.deltaTime);
 
         // Horizontal Movement
-
         if(isGrounded() && jumpAction.IsPressed())
         {
-            rb.AddForce(Vector3.up * jump, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * jump * 0.05f , ForceMode.Impulse);
+        }
+
+        if(rb.linearVelocity.magnitude > maxjump)
+        {
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxjump);
         }
     }
          // Jumping
@@ -51,14 +56,6 @@ public class NewPlayerScript : MonoBehaviour
             return false;
         }
     }
-
-    private void OawGizmos()
-    {
-        Gizmos.color = new Color(0f, 1f, 0f);
-
-        Gizmos.DrawRay(transform.position, Vector3.down);
-    }
-
 }
 // Horizontal Movement Taken from: https://youtube.com/shorts/fmguXe2n4bk?si=JQLRkXFfxF_e-bz2
 // Jump Taken from: https://youtube.com/shorts/fmguXe2n4bk?si=tF5c2PPciJM5oEHG

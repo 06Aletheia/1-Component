@@ -702,8 +702,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   rb: {fileID: 1879544504}
   speed: 2
-  jump: 1
-  castDistance: 1
+  jump: 5
+  maxjump: 5
+  castDistance: 2
   GroundLayer:
     serializedVersion: 2
     m_Bits: 64
